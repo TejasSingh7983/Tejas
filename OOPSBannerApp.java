@@ -1,17 +1,17 @@
 
-public class OOPSBannerUC7 {
-
+public class OOPSBannerApp {
 
     public static class CharacterPatternMap {
 
+        // Instance Variables (Immutable)
         private final char character;
         private final String[] pattern;
 
         /**
-         * Constructor to initialize character and its pattern.
+         * Constructor to initialize character and pattern.
          *
          * @param character the character representation
-         * @param pattern   the 7-line banner pattern
+         * @param pattern   7-line banner pattern
          */
         public CharacterPatternMap(char character, String[] pattern) {
             this.character = character;
@@ -19,7 +19,7 @@ public class OOPSBannerUC7 {
         }
 
         /**
-         * Returns the character.
+         * Getter method to retrieve character.
          *
          * @return character
          */
@@ -28,19 +28,23 @@ public class OOPSBannerUC7 {
         }
 
         /**
-         * Returns the banner pattern.
+         * Getter method to retrieve banner pattern.
          *
-         * @return 7-line pattern array
+         * @return String[] pattern
          */
         public String[] getPattern() {
             return pattern;
         }
     }
 
+    /* =========================================================
+       Part 3 – Outer Class Utility Static Methods
+       ========================================================= */
+
     /**
-     * Utility method to build O pattern.
+     * Builds banner pattern for letter O.
      *
-     * @return String[] representing O
+     * @return 7-line pattern of O
      */
     public static String[] getOPattern() {
         return new String[]{
@@ -55,9 +59,9 @@ public class OOPSBannerUC7 {
     }
 
     /**
-     * Utility method to build P pattern.
+     * Builds banner pattern for letter P.
      *
-     * @return String[] representing P
+     * @return 7-line pattern of P
      */
     public static String[] getPPattern() {
         return new String[]{
@@ -72,12 +76,12 @@ public class OOPSBannerUC7 {
     }
 
     /**
-     * Utility method to build S pattern.
+     * Builds banner pattern for letter S.
      *
-     * @return String[] representing S
+     * @return 7-line pattern of S
      */
     public static String[] getSPattern() {
-     return new String[]{
+        return new String[]{
                 "  *****  ",
                 " *     * ",
                 " *       ",
@@ -88,20 +92,17 @@ public class OOPSBannerUC7 {
         };
     }
 
-    /**
-     * Main method – Entry point of application
-     */
     public static void main(String[] args) {
 
-        // Create CharacterPatternMap objects
+        // Create CharacterPatternMap Objects
         CharacterPatternMap o = new CharacterPatternMap('O', getOPattern());
         CharacterPatternMap p = new CharacterPatternMap('P', getPPattern());
         CharacterPatternMap s = new CharacterPatternMap('S', getSPattern());
 
-        // Array of objects (O, O, P, S)
+        // Array of Objects (O, O, P, S)
         CharacterPatternMap[] characters = {o, o, p, s};
 
-        // Build banner using StringBuilder
+        // Render Banner using StringBuilder
         for (int row = 0; row < 7; row++) {
 
             StringBuilder lineBuilder = new StringBuilder();
