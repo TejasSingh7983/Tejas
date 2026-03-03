@@ -1,53 +1,18 @@
-
+import java.util.HashMap;
+import java.util.Map;
 public class OOPSBannerApp {
 
-    public static class CharacterPatternMap {
-
-        // Instance Variables (Immutable)
-        private final char character;
-        private final String[] pattern;
-
-        /**
-         * Constructor to initialize character and pattern.
-         *
-         * @param character the character representation
-         * @param pattern   7-line banner pattern
-         */
-        public CharacterPatternMap(char character, String[] pattern) {
-            this.character = character;
-            this.pattern = pattern;
-        }
-
-        /**
-         * Getter method to retrieve character.
-         *
-         * @return character
-         */
-        public char getCharacter() {
-            return character;
-        }
-
-        /**
-         * Getter method to retrieve banner pattern.
-         *
-         * @return String[] pattern
-         */
-        public String[] getPattern() {
-            return pattern;
-        }
-    }
-
-    /* =========================================================
-       Part 3 – Outer Class Utility Static Methods
-       ========================================================= */
-
     /**
-     * Builds banner pattern for letter O.
+     * Builds and returns a map containing
+     * ASCII banner patterns for characters.
      *
-     * @return 7-line pattern of O
+     * @return Map<Character, String[]>
      */
-    public static String[] getOPattern() {
-        return new String[]{
+    public static Map<Character, String[]> buildCharacterMap() {
+
+        Map<Character, String[]> patternMap = new HashMap<>();
+
+        patternMap.put('O', new String[]{
                 "  *****  ",
                 " *     * ",
                 " *     * ",
@@ -55,16 +20,9 @@ public class OOPSBannerApp {
                 " *     * ",
                 " *     * ",
                 "  *****  "
-        };
-    }
+        });
 
-    /**
-     * Builds banner pattern for letter P.
-     *
-     * @return 7-line pattern of P
-     */
-    public static String[] getPPattern() {
-        return new String[]{
+        patternMap.put('P', new String[]{
                 "  ****** ",
                 " *     * ",
                 " *     * ",
@@ -72,16 +30,9 @@ public class OOPSBannerApp {
                 " *       ",
                 " *       ",
                 " *       "
-        };
-    }
+        });
 
-    /**
-     * Builds banner pattern for letter S.
-     *
-     * @return 7-line pattern of S
-     */
-    public static String[] getSPattern() {
-        return new String[]{
+        patternMap.put('S', new String[]{
                 "  *****  ",
                 " *     * ",
                 " *       ",
@@ -89,29 +40,45 @@ public class OOPSBannerApp {
                 "       * ",
                 " *     * ",
                 "  *****  "
-        };
+        });
+
+        return patternMap;
     }
 
-    public static void main(String[] args) {
+    /**
+     * Renders the banner message using the map.
+     *
+     * @param message text to display
+     * @param patternMap character pattern map
+     */
+    public static void renderBanner(String message, Map<Character, String[]> patternMap) {
 
-        // Create CharacterPatternMap Objects
-        CharacterPatternMap o = new CharacterPatternMap('O', getOPattern());
-        CharacterPatternMap p = new CharacterPatternMap('P', getPPattern());
-        CharacterPatternMap s = new CharacterPatternMap('S', getSPattern());
-
-        // Array of Objects (O, O, P, S)
-        CharacterPatternMap[] characters = {o, o, p, s};
-
-        // Render Banner using StringBuilder
         for (int row = 0; row < 7; row++) {
 
             StringBuilder lineBuilder = new StringBuilder();
 
-            for (CharacterPatternMap cp : characters) {
-                lineBuilder.append(cp.getPattern()[row]).append(" ");
+            for (char ch : message.toCharArray()) {
+
+                String[] pattern = patternMap.get(ch);
+
+                if (pattern != null) {
+                    lineBuilder.append(pattern[row]).append(" ");
+                }
             }
 
             System.out.println(lineBuilder.toString());
         }
+    }
+
+    /**
+     * Main method – Entry point
+     */
+    public static void main(String[] args) {
+
+        Map<Character, String[]> characterMap = buildCharacterMap();
+
+        String message = "OOPS";
+
+        renderBanner(message, characterMap);
     }
 }
